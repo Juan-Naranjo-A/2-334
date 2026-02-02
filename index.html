@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Día 2/334</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 50%, #c471ed 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 50%, #c471ed 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            background: #f8f9fa;
+            padding: 15px;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            padding: 10px 30px;
+            border: none;
+            background: #2193b0;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #c471ed;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn.active {
+            background: #c471ed;
+        }
+
+        .page {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page h2 {
+            color: #2193b0;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #2193b0;
+            padding-bottom: 10px;
+        }
+
+        .content-text {
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .photo-placeholder {
+            background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+            border: 3px dashed #2193b0;
+            border-radius: 10px;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #2193b0;
+            font-weight: bold;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-placeholder:hover {
+            border-color: #c471ed;
+            transform: scale(1.02);
+        }
+
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: display;
+        }
+
+        /* Cuando agregues la imagen, cambia display: none a display: block */
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                border-radius: 10px;
+            }
+
+            header {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .subtitle {
+                font-size: 1em;
+            }
+
+            .navigation {
+                flex-direction: column;
+                padding: 10px;
+                gap: 8px;
+            }
+
+            .nav-btn {
+                width: 100%;
+                padding: 12px 20px;
+                font-size: 15px;
+            }
+
+            .page {
+                padding: 20px 15px;
+            }
+
+            .page h2 {
+                font-size: 1.5em;
+                margin-bottom: 15px;
+            }
+
+            .content-text {
+                font-size: 16px;
+                line-height: 1.6;
+                margin-bottom: 20px;
+            }
+
+            .content-text p {
+                margin-bottom: 15px;
+            }
+
+            .photo-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                margin-top: 20px;
+            }
+
+            .photo-placeholder {
+                min-height: 250px;
+                font-size: 16px;
+            }
+
+            footer {
+                padding: 15px;
+                font-size: 14px;
+                margin-top: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .subtitle {
+                font-size: 0.9em;
+            }
+
+            .page {
+                padding: 15px 10px;
+            }
+
+            .page h2 {
+                font-size: 1.3em;
+            }
+
+            .content-text {
+                font-size: 15px;
+            }
+
+            .photo-placeholder {
+                min-height: 200px;
+                font-size: 14px;
+            }
+
+            .nav-btn {
+                font-size: 14px;
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Día 2/334</h1>
+            <p class="subtitle">Holaaap</p>
+        </header>
+
+        <div class="navigation">
+            <button class="nav-btn active" onclick="showPage(1)">Página 1</button>
+            <button class="nav-btn" onclick="showPage(2)">Página 2</button>
+            <button class="nav-btn" onclick="showPage(3)">Página 3</button>
+        </div>
+
+        <!-- PÁGINA 1 -->
+        <div class="page active" id="page1">
+            <h2>Te quiero preguntar</h2>
+            
+            <div class="content-text">
+                <p>Tuviste buen día en el colegio?, Cómo estuviste hoy?, sé que pues estos días fueron dificiles para ti por lo que quisiera saber todo.</p>
+                
+                <p>Cómo te fue este segundo día de colegio?, yo espero que bien la vdd, porque no quisiera saber que pasaste mal todo el día, eso me pondría mal a mi (Muy Mal).</p>
+                
+                <p>Tal vez no sea lo que esperabas recibir ayer, pero yo estoy haciendo esto para que sientas que eres muy importante para mí, a pesar de no vernos todo el tiempo, siento que pues es lo menos que puedo hacer.</p>
+            </div>
+
+            <div class="photo-grid">
+                <!-- FOTO 1 DE LA PÁGINA 1 -->
+                <div class="photo-placeholder">
+                    <!-- 📍 COLOCA AQUÍ LA URL DE TU IMAGEN DE PINTEREST
+                    Reemplaza el src con tu URL, por ejemplo:
+                    <img src="TU_URL_DE_PINTEREST_AQUI" alt="Foto 1"> 
+                    y cambia display: none a display: block en el CSS de .photo-placeholder img
+                    -->
+                    <img src="https://i.pinimg.com/736x/48/fa/78/48fa78cedd9f1632e8d46c55cee5dde5.jpg" alt="Foto 1">
+                    <span></span>
+                </div>
+
+                <!-- FOTO 2 DE LA PÁGINA 1 -->
+                <div class="photo-placeholder">
+                    <!-- 📍 COLOCA AQUÍ LA URL DE TU IMAGEN DE PINTEREST -->
+                    <img src="https://i.pinimg.com/1200x/4e/01/68/4e0168361b135ca1861b16b43282aaac.jpg" alt="Foto 2">
+                    <span></span>
+                </div>
+
+                <!-- FOTO 3 DE LA PÁGINA 1 -->
+                <div class="photo-placeholder">
+                    <!-- 📍 COLOCA AQUÍ LA URL DE TU IMAGEN DE PINTEREST -->
+                    <img src="https://i.pinimg.com/736x/bd/b5/0b/bdb50b785708d11b371784f4d6fe8574.jpg" alt="Foto 3">
+                    <span></span>
+                </div>
+
+                <!-- FOTO 4 DE LA PÁGINA 1 -->
+                <div class="photo-placeholder">
+                    <!-- 📍 COLOCA AQUÍ LA URL DE TU IMAGEN DE PINTEREST -->
+                    <img src="https://i.pinimg.com/736x/82/11/ac/8211ac53a28c9bbdc4cddc0b9f8504c0.jpg" alt="Foto 4">
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA 2 -->
+        <div class="page" id="page2">
+            <h2>Por si algo</h2>
+            
+            <div class="content-text">
+                <p>Perdón si te ignoro estos días, decimo me está matandoooo, 4 días y siento que no doy más 😫. Pero bueno, hay que seguir, porque si no me terminaré arrepintiendo.</p>
+                
+                <p>Y hoy escuché una frase que dice: "para ir al futuro a veces hay que ver el pasado", y creeme que no he dejado de ver el pasado cuando todo era muy bonito y creeme que ayuda como motivación para seguir.</p>
+                
+                <p>Recién tengo tiempo libre para enviarte esto, así que lo más probable es que después de esto no te escriba pero no te preocupes mi niña, cuando pueda te respondo💖.</p>
+            </div>
+
+            <div class="photo-grid">
+                <!-- FOTO 1 DE LA PÁGINA 2 -->
+                <div class="photo-placeholder">
+                    <!-- 📍 COLOCA AQUÍ LA URL DE TU IMAGEN DE PINTEREST -->
+                    <img src="https://i.pinimg.com/736x/49/20/ce/4920ce38ba1d16e4900e4bc9285330b0.jpg" alt="Foto 1">
+                    <span></span>
+                </div>
+
+                <!-- FOTO 2 DE LA PÁGINA 2 -->
+                <div class="photo-placeholder">
+                    <!-- 📍 COLOCA AQUÍ LA URL DE TU IMAGEN DE PINTEREST -->
+                    <img src="https://i.pinimg.com/736x/57/88/db/5788db5990db08646539482d4b8435e5.jpg" alt="Foto 2">
+                    <span></span>
+                </div>
+
+                <!-- FOTO 3 DE LA PÁGINA 2 -->
+                <div class="photo-placeholder">
+                    <!-- 📍 COLOCA AQUÍ LA URL DE TU IMAGEN DE PINTEREST -->
+                    <img src="https://i.pinimg.com/736x/79/23/a3/7923a35824fd40eaeafbb39c53f33a2e.jpg" alt="Foto 3">
+                    <span></span>
+                </div>
+
+                <!-- FOTO 4 DE LA PÁGINA 2 -->
+                <div class="photo-placeholder">
+                    <!-- 📍 COLOCA AQUÍ LA URL DE TU IMAGEN DE PINTEREST -->
+                    <img src="https://i.pinimg.com/736x/c0/bf/ea/c0bfea0ddfcb995d8ccb69474d6b761f.jpg" alt="Foto 4">
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA 3 -->
+        <div class="page" id="page3">
+            <h2>Concluyendo este día</h2>
+            
+            <div class="content-text">
+                <p>No see, siento que pues es algo muy simple, si algún día te cansas de estas cartitas me avisas y yo lo dejo de hacer, no pasa nada, pero ojalá terminar los 334 días.</p>
+                
+                <p>Pero si al contrario quieres que siga haciendolo me dices, igual no me siento desmotivado, a pesar de que 344 días se siente como si fueran muchos, está bien, en un parpadeo ya estaremos por ahí en el día 200, ya que la vida pasa muy rápido, por eso hay que disfrutarla.</p>
+                
+                <p>Ya ahora sí terminando el día, gracias por leer hasta aquí, te espero el día de mañana para que leas lo que tengo para ti, tqm mi niña💖.</p>
+            </div>
+
+            <div class="photo-grid">
+                <!-- FOTO 1 DE LA PÁGINA 3 -->
+                <div class="photo-placeholder">
+                    <!-- 📍 COLOCA AQUÍ LA URL DE TU IMAGEN DE PINTEREST -->
+                    <img src="https://i.pinimg.com/1200x/12/0d/7f/120d7f9f748954348c15494db6e8770f.jpg" alt="Foto 1">
+                    <span></span>
+                </div>
+
+                <!-- FOTO 2 DE LA PÁGINA 3 -->
+                <div class="photo-placeholder">
+                    <!-- 📍 COLOCA AQUÍ LA URL DE TU IMAGEN DE PINTEREST -->
+                    <img src="https://i.pinimg.com/736x/05/4f/83/054f83af54b95af8c125d5d7a1e4e733.jpg" alt="Foto 2">
+                    <span></span>
+                </div>
+
+                <!-- FOTO 3 DE LA PÁGINA 3 -->
+                <div class="photo-placeholder">
+                    <!-- 📍 COLOCA AQUÍ LA URL DE TU IMAGEN DE PINTEREST -->
+                    <img src="https://i.pinimg.com/736x/17/88/d8/1788d85760f708309c402ffb6d2f37f8.jpg" alt="Foto 3">
+                    <span></span>
+                </div>
+
+                <!-- FOTO 4 DE LA PÁGINA 3 -->
+                <div class="photo-placeholder">
+                    <!-- 📍 COLOCA AQUÍ LA URL DE TU IMAGEN DE PINTEREST -->
+                    <img src="https://i.pinimg.com/736x/95/89/c4/9589c4d09e38377a06ff3c9fc5a9a41e.jpg" alt="Foto 4">
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Día 2/334 | TQM</p>
+        </footer>
+    </div>
+
+    <script>
+        function showPage(pageNumber) {
+            // Ocultar todas las páginas
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Desactivar todos los botones
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Mostrar la página seleccionada
+            document.getElementById('page' + pageNumber).classList.add('active');
+            
+            // Activar el botón correspondiente
+            buttons[pageNumber - 1].classList.add('active');
+        }
+    </script>
+</body>
+</html>
